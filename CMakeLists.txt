@@ -39,14 +39,14 @@ target_link_options(gb_options INTERFACE
 )
 
 # ---- What to build ---------------------------------------------------------------
-# The frontend needs SDL2. Turn it off for headless builds (CI, training mode).
-option(GB_BUILD_FRONTEND "Build the SDL play-mode frontend" ON)
+# The UI (play mode) needs SDL2. Turn it off for headless builds (CI, training mode).
+option(GB_BUILD_UI "Build the SDL play-mode window" ON)
 option(GB_BUILD_TESTS "Build the tests" ON)
 
 add_subdirectory(core)
 
-if(GB_BUILD_FRONTEND)
-    add_subdirectory(frontend)
+if(GB_BUILD_UI)
+    add_subdirectory(ui)
 endif()
 
 if(GB_BUILD_TESTS)

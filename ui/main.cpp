@@ -1,5 +1,4 @@
 // Play-mode entry point. For now it only opens an empty window to prove
-// SDL is wired up; the emulator will be hooked in during stage 2.
 #include <SDL.h>
 
 #include <cstdio>
@@ -7,9 +6,9 @@
 #include "gb/version.h"
 
 int main(int, char**) {
-    constexpr int kScreenWidth = 160;  // Game Boy screen size in pixels
+    constexpr int kScreenWidth = 160;  
     constexpr int kScreenHeight = 144;
-    constexpr int kScale = 4;          // enlarge so it is visible on a modern display
+    constexpr int kScale = 4;          
 
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
         std::fprintf(stderr, "SDL_Init failed: %s\n", SDL_GetError());
