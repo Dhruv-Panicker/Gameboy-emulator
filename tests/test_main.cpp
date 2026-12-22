@@ -1,0 +1,29 @@
+// Runs every registered TEST and returns non-zero if any failed,
+#include <cstdio>
+#include <cstring>
+
+#include "test_framework.h"
+
+int main(int argc, char** argv) {
+    const char* filter = argc > 1 ? argv[1] : nullptr;
+
+    int run = 0;
+    int failed = 0;
+    for (const auto& test_case : test::registry()) {
+        if (filter != nullptr && std::strstr(test_case.name, filter) == nullptr) continue;
+
+        test::current_failures() = 0;
+        test_case.body();
+        ++run;
+
+        if (test::current_failures() == 0) {
+            std::printf("[PASS] %s\n", test_case.name);
+        } else {
+            std::printf("[FAIL] %s\n", test_case.name);
+            ++failed;
+        }
+    }
+
+    std::printf("\n%d tests, %d passed, %d failed\n", run, run - failed, failed);
+    return failed == 0 ? 0 : 1;
+}
