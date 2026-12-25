@@ -77,7 +77,10 @@ template <typename A, typename B>
 void check_eq(const A& actual, const B& expected, const char* actual_text, const char* expected_text,
               std::source_location where = std::source_location::current()) {
     bool equal;
-    if constexpr (std::is_integral_v<A> && std::is_integral_v<B>) {
+    // std::cmp_equal rejects bool, so bools take the plain == path.
+    constexpr bool both_numbers = std::is_integral_v<A> && std::is_integral_v<B> &&
+                                  !std::is_same_v<A, bool> && !std::is_same_v<B, bool>;
+    if constexpr (both_numbers) {
         equal = std::cmp_equal(actual, expected);  
     } else {
         equal = (actual == expected);

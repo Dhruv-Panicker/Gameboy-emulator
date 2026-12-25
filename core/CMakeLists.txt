@@ -4,6 +4,8 @@
 # accidental #include <SDL.h> in core/ fails to compile.
 add_library(gb_core STATIC
     src/version.cpp
+    src/bus.cpp
+    src/rom.cpp
 )
 
 target_include_directories(gb_core PUBLIC include)
