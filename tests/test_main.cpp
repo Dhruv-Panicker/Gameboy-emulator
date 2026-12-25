@@ -1,6 +1,7 @@
 // Runs every registered TEST and returns non-zero if any failed,
 #include <cstdio>
 #include <cstring>
+#include <exception>
 
 #include "test_framework.h"
 
@@ -13,7 +14,18 @@ int main(int argc, char** argv) {
         if (filter != nullptr && std::strstr(test_case.name, filter) == nullptr) continue;
 
         test::current_failures() = 0;
-        test_case.body();
+
+        // An exception escaping a test counts as a failure of that test only;
+        // the remaining tests still run.
+        try {
+            test_case.body();
+        } catch (const std::exception& error) {
+            std::printf("    FAILED: uncaught exception: %s\n", error.what());
+            ++test::current_failures();
+        } catch (...) {
+            std::printf("    FAILED: uncaught exception of unknown type\n");
+            ++test::current_failures();
+        }
         ++run;
 
         if (test::current_failures() == 0) {
