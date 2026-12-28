@@ -5,6 +5,7 @@
 add_library(gb_core STATIC
     src/version.cpp
     src/bus.cpp
+    src/cpu.cpp
     src/rom.cpp
 )
 

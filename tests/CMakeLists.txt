@@ -3,6 +3,7 @@ add_executable(gb_tests
     test_main.cpp
     test_version.cpp
     test_bus.cpp
+    test_cpu.cpp
     test_rom.cpp
 )
 target_link_libraries(gb_tests PRIVATE gb_core)
